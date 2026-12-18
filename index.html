@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <meta name="description" content="MenuMate — AI 外文菜單辨識與點餐助手。看懂歐洲菜單，發現每一道料理。">
+  <title>MenuMate — Your European Menu Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement"><span>✳</span> YOUR LITTLE COMPANION FOR EUROPEAN DINING</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="MenuMate home">
+      <span class="brand-mark">M.</span><span>MenuMate</span>
+    </a>
+    <nav><a href="#how-it-works">How it works</a><a href="#about">About</a></nav>
+    <a class="header-cta" href="#translator">TRY IT NOW <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A TASTE OF EUROPE, UNDERSTOOD</p>
+        <h1>Lost in translation?<br><em>Not at the table.</em></h1>
+        <p class="hero-description">A menu in a language you don't speak shouldn't stop you from discovering something delicious. Let AI translate, explain and guide your next order.</p>
+        <a class="primary-button" href="#translator">Explore your menu <span>↓</span></a>
+        <div class="language-note"><span class="language-dots">● ● ● ●</span> Czech · German · French · English</div>
+      </div>
+      <div class="hero-visual">
+        <div class="photo-frame">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=85" alt="European restaurant table setting">
+          <div class="photo-label"><span>THE ART OF</span><strong>eating well.</strong></div>
+        </div>
+        <div class="floating-stamp"><span>BON</span><span>APPÉTIT</span><small>✳ MENU, DECODED</small></div>
+        <div class="hero-caption">FIELD NOTES FROM EUROPE <span>01 / 04</span></div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Supported languages">
+      <span>ČEŠTINA</span><i>✳</i><span>DEUTSCH</span><i>✳</i><span>FRANÇAIS</span><i>✳</i><span>ENGLISH</span><i>✳</i><span>繁體中文</span>
+    </section>
+
+    <section class="translator-section" id="translator">
+      <div class="section-heading">
+        <p class="eyebrow">01 — THE MENU TRANSLATOR</p>
+        <h2>What's on the menu?</h2>
+        <p>Upload a photo. We'll take it from here.</p>
+      </div>
+      <div class="translator-card">
+        <div class="upload-panel">
+          <div class="panel-topline"><span>UPLOAD YOUR MENU</span><span>01 / 02</span></div>
+          <label class="dropzone" id="dropzone" for="menuImage">
+            <input id="menuImage" type="file" accept="image/png,image/jpeg,image/webp">
+            <span class="upload-icon">↑</span>
+            <strong>Drop your menu here</strong>
+            <span class="upload-sub">or <u>browse files</u> from your device</span>
+            <span class="upload-hint">JPG, PNG or WEBP · Max 10 MB</span>
+          </label>
+          <div class="preview-wrap" id="previewWrap" hidden>
+            <img id="previewImage" alt="Menu preview">
+            <div class="preview-meta"><span id="fileName">menu.jpg</span><button id="removeImage" class="text-button" type="button">Remove ×</button></div>
+          </div>
+          <div class="upload-controls">
+            <label class="select-label" for="outputLanguage">TRANSLATE INTO</label>
+            <select id="outputLanguage">
+              <option value="Traditional Chinese">繁體中文</option>
+              <option value="English">English</option>
+            </select>
+          </div>
+          <button id="analyzeButton" class="analyze-button" type="button" disabled>Translate my menu <span>↗</span></button>
+          <p class="privacy-note">Your image is processed for this request and is not stored by MenuMate.</p>
+        </div>
+        <aside class="why-panel">
+          <div class="why-number">✳</div>
+          <p class="eyebrow">MORE THAN A TRANSLATION</p>
+          <h3>Know what<br>you're ordering.</h3>
+          <ul>
+            <li><span>01</span> Original dish names & prices</li>
+            <li><span>02</span> Clear descriptions of ingredients</li>
+            <li><span>03</span> Helpful categories & recommendations</li>
+          </ul>
+          <div class="why-foot">MADE FOR CURIOUS TRAVELLERS.</div>
+        </aside>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <section id="results" class="results" hidden>
+        <div class="results-header">
+          <div><p class="eyebrow">02 — YOUR MENU, DECODED</p><h2>Your table guide.</h2><p id="detectedLanguage" class="muted"></p></div>
+          <button id="printButton" class="outline-button" type="button">Print results ↗</button>
+        </div>
+        <div id="menuSummary" class="menu-summary"></div>
+        <div id="recommendations" class="recommendations"></div>
+        <div class="filter-row">
+          <span class="eyebrow">EXPLORE THE MENU</span>
+          <div id="categoryFilters" class="filters"></div>
+        </div>
+        <div id="dishGrid" class="dish-grid"></div>
+        <p class="disclaimer">AI-generated translations and descriptions may contain errors. Please confirm ingredients, allergens and dietary requirements with restaurant staff.</p>
+      </section>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="section-heading">
+        <p class="eyebrow">02 — SIMPLE AS THAT</p><h2>Three steps to a better meal.</h2>
+      </div>
+      <div class="steps">
+        <article><span class="step-no">01</span><div class="step-icon">▧</div><h3>Snap a photo</h3><p>Take a clear picture of any printed menu in Czech, German, French or English.</p></article>
+        <article><span class="step-no">02</span><div class="step-icon">✳</div><h3>Let AI translate</h3><p>Our multimodal AI reads the menu and turns unfamiliar dishes into clear descriptions.</p></article>
+        <article><span class="step-no">03</span><div class="step-icon">♡</div><h3>Order with confidence</h3><p>Explore ingredients, prices and recommendations before choosing your next dish.</p></article>
+      </div>
+    </section>
+
+    <section class="about-band" id="about">
+      <div><p class="eyebrow">A SMALL TOOL FOR BIG APPETITES</p><h2>Travel is better<br>when you taste it.</h2></div>
+      <p>MenuMate is a student project exploring how multimodal generative AI can make everyday travel experiences more accessible. Built for curious travellers, one menu at a time.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">M.</span><span>MenuMate</span></a><span>MADE WITH CURIOSITY ✳ © 2026 MENUMATE</span><a href="#translator">BACK TO TOP ↑</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
