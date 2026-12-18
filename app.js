@@ -1,4 +1,4 @@
-const API_URL = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
+const API_URL = "https://menumate-api.flechazo81615.workers.dev";
 const input = document.getElementById("menuImage");
 const dropzone = document.getElementById("dropzone");
 const previewWrap = document.getElementById("previewWrap");
